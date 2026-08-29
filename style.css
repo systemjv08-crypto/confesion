@@ -1,0 +1,2672 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+    --bg: #05050a;
+    --bg-soft: #08070d;
+
+    --white: #f5f1ea;
+    --muted: #a9a3ad;
+
+    --gold: #d7b56d;
+    --gold-soft: #f1d89b;
+
+    --violet: #8d6cff;
+    --violet-soft: #bca5ff;
+
+    --pink: #d98fa8;
+    --pink-soft: #f1b8c9;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+
+    /* IMPORTANTE:
+       Antes estaba hidden y no dejaba avanzar */
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================================================
+   UNIVERSO / INTRO
+========================================================= */
+
+#universe {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 72% 42%,
+            #171129 0%,
+            #090813 34%,
+            #05050a 72%
+        );
+}
+
+/* =========================================================
+   ESPACIO
+========================================================= */
+
+.space {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,.03),
+            transparent 45%
+        );
+}
+
+.stars {
+    position: absolute;
+    inset: -10%;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.85) 0 1px,
+            transparent 1.5px
+        );
+
+    background-size: 110px 110px;
+
+    opacity: .35;
+
+    animation: starsMove 100s linear infinite;
+}
+
+.stars-2 {
+    background-size: 173px 173px;
+    transform: translate(40px,20px);
+    opacity: .22;
+
+    animation-duration: 140s;
+}
+
+.stars-3 {
+    background-size: 67px 67px;
+    transform: translate(-20px,30px);
+    opacity: .12;
+
+    animation-duration: 180s;
+}
+
+@keyframes starsMove {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 400px 400px;
+    }
+
+}
+
+/* =========================================================
+   NEBULOSAS
+========================================================= */
+
+.nebula {
+    position: absolute;
+
+    width: 60vw;
+    height: 45vw;
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+
+    opacity: .25;
+
+    pointer-events: none;
+}
+
+.nebula-one {
+    right: -15%;
+    top: 5%;
+
+    background: #49328a;
+}
+
+.nebula-two {
+    left: -20%;
+    bottom: -20%;
+
+    background: #4a1f68;
+}
+
+/* =========================================================
+   ESTRELLAS FUGACES
+========================================================= */
+
+.shooting-star {
+    position: absolute;
+
+    width: 180px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #fff,
+            transparent
+        );
+
+    transform: rotate(-25deg);
+
+    opacity: 0;
+}
+
+.shooting-one {
+    top: 22%;
+    left: 60%;
+
+    animation: shoot 7s 2s infinite;
+}
+
+.shooting-two {
+    top: 55%;
+    left: 75%;
+
+    animation: shoot 9s 5s infinite;
+}
+
+@keyframes shoot {
+
+    0%,
+    85% {
+        opacity: 0;
+
+        transform:
+            translate(0,0)
+            rotate(-25deg);
+    }
+
+    90% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(-280px,130px)
+            rotate(-25deg);
+    }
+
+}
+
+/* =========================================================
+   GALAXIA
+========================================================= */
+
+.galaxy {
+    position: absolute;
+
+    right: 13%;
+    top: 50%;
+
+    width: 360px;
+    height: 360px;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    transition: transform .5s ease;
+}
+
+.galaxy-glow {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: #7652d9;
+
+    filter: blur(70px);
+
+    opacity: .45;
+}
+
+.orbit {
+    position: absolute;
+
+    border: 1px solid rgba(208,189,255,.2);
+
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+}
+
+.orbit-one {
+    width: 350px;
+    height: 120px;
+}
+
+.orbit-two {
+    width: 290px;
+    height: 170px;
+
+    transform: rotate(55deg);
+}
+
+.orbit-three {
+    width: 220px;
+    height: 300px;
+
+    transform: rotate(75deg);
+}
+
+.galaxy-center {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff,
+            #c8b5ff 18%,
+            #6544b6 50%,
+            #110b24 75%
+        );
+
+    box-shadow:
+        0 0 35px #9271ff,
+        0 0 100px rgba(123,80,255,.45);
+
+    z-index: 2;
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro {
+    position: relative;
+
+    z-index: 10;
+
+    width: min(650px, 90%);
+
+    margin-right: auto;
+    margin-left: 9%;
+
+    text-align: left;
+
+    animation:
+        introAppear 1.8s
+        cubic-bezier(.16,1,.3,1)
+        forwards;
+}
+
+@keyframes introAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 28px;
+}
+
+.line {
+    width: 42px;
+    height: 1px;
+
+    background: var(--gold);
+
+    opacity: .65;
+}
+
+.small-text {
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    color: #aaa5b0;
+
+    margin-bottom: 10px;
+}
+
+.intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(50px, 6vw, 84px);
+
+    line-height: .93;
+
+    font-weight: 300;
+
+    letter-spacing: -2px;
+}
+
+.intro h1 span {
+    color: #c9b8e9;
+
+    font-style: italic;
+}
+
+.description {
+    margin-top: 28px;
+
+    color: #9f99a6;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    letter-spacing: 1px;
+}
+
+.name {
+    margin-top: 25px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+}
+
+.name span {
+    margin: 0 10px;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+#enterButton,
+#storyButton,
+.memory-button {
+    margin-top: 35px;
+
+    border: 1px solid rgba(215,181,109,.45);
+
+    background: rgba(255,255,255,.025);
+
+    color: var(--white);
+
+    padding: 15px 22px;
+
+    min-width: 180px;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    letter-spacing: 2px;
+
+    font-size: 11px;
+
+    transition:
+        .4s
+        cubic-bezier(.16,1,.3,1);
+}
+
+#enterButton:hover,
+#storyButton:hover,
+.memory-button:hover {
+
+    background: rgba(215,181,109,.1);
+
+    border-color: var(--gold);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.3),
+        0 0 25px rgba(215,181,109,.08);
+}
+
+.button-icon,
+.story-arrow {
+    color: var(--gold);
+
+    font-size: 20px;
+}
+
+.hint {
+    margin-top: 18px;
+
+    color: #66616d;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   ESQUINAS
+========================================================= */
+
+.corner {
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    opacity: .3;
+}
+
+.corner:before,
+.corner:after {
+    content: "";
+
+    position: absolute;
+
+    background: #bca8d6;
+}
+
+.corner:before {
+    width: 45px;
+    height: 1px;
+}
+
+.corner:after {
+    width: 1px;
+    height: 45px;
+}
+
+.corner-top-left {
+    top: 28px;
+    left: 28px;
+}
+
+.corner-top-right {
+    top: 28px;
+    right: 28px;
+
+    transform: rotate(90deg);
+}
+
+.corner-bottom-left {
+    bottom: 28px;
+    left: 28px;
+
+    transform: rotate(-90deg);
+}
+
+.corner-bottom-right {
+    bottom: 28px;
+    right: 28px;
+
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   SALIDA DEL UNIVERSO
+========================================================= */
+
+#universe.entering {
+    animation:
+        universeOut
+        1.8s
+        cubic-bezier(.7,0,.2,1)
+        forwards;
+
+    pointer-events: none;
+}
+
+@keyframes universeOut {
+
+    to {
+        opacity: 0;
+
+        transform: scale(1.08);
+    }
+
+}
+
+/* =========================================================
+   TODAS LAS ESCENAS
+========================================================= */
+
+.story-scene,
+.memory-scene,
+.letter-scene,
+.question-scene,
+.final-scene {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(216,179,106,.04),
+            transparent 45%
+        ),
+        var(--bg);
+}
+
+/* =========================================================
+   ESTRELLAS DE LAS ESCENAS
+========================================================= */
+
+.story-scene::before,
+.memory-scene::before,
+.letter-scene::before,
+.question-scene::before,
+.final-scene::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.6) 1px,
+            transparent 1.5px
+        );
+
+    background-size: 120px 120px;
+
+    opacity: .15;
+
+    animation:
+        backgroundStars
+        100s
+        linear
+        infinite;
+
+    pointer-events: none;
+}
+
+@keyframes backgroundStars {
+
+    to {
+        background-position:
+            500px
+            500px;
+    }
+
+}
+
+/* =========================================================
+   STORY SCENE
+========================================================= */
+
+.story-scene {
+
+    display: none;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at 78% 50%,
+            #161025,
+            #08070d 48%,
+            #05050a
+        );
+}
+
+.story-scene.active {
+
+    display: flex;
+
+    animation:
+        sceneIn
+        1.4s
+        ease
+        forwards;
+}
+
+@keyframes sceneIn {
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =========================================================
+   STORY STARS
+========================================================= */
+
+.story-stars {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.7) 0 1px,
+            transparent 1.5px
+        );
+
+    background-size: 125px 125px;
+
+    opacity: .2;
+}
+
+/* =========================================================
+   STORY LIGHT
+========================================================= */
+
+.story-light {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 180px;
+    height: 180px;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(123,86,221,.08);
+
+    filter: blur(20px);
+
+    transition: 1.8s;
+}
+
+.story-light span {
+
+    position: absolute;
+
+    inset: 40%;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 40px #b99cff;
+
+    opacity: .7;
+}
+
+/* =========================================================
+   STORY LAYOUT
+========================================================= */
+
+.story-layout {
+
+    width: min(1200px, 92%);
+
+    display: grid;
+
+    grid-template-columns:
+        47%
+        1px
+        53%;
+
+    gap: 30px;
+
+    align-items: center;
+
+    position: relative;
+
+    z-index: 2;
+
+    transition:
+        grid-template-columns
+        1.8s
+        cubic-bezier(.16,1,.3,1);
+}
+
+/* =========================================================
+   STORY CONTENT
+========================================================= */
+
+.story-content {
+
+    padding-left: 3vw;
+
+    position: relative;
+
+    z-index: 5;
+
+    transition:
+        1.6s
+        cubic-bezier(.16,1,.3,1);
+}
+
+.story-pretitle,
+.memory-pretitle {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: var(--gold);
+
+    margin-bottom: 20px;
+}
+
+.story-line,
+.memory-line {
+
+    width: 55px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin-bottom: 22px;
+
+    opacity: .6;
+}
+
+.story-content h2 {
+
+    font:
+        300
+        clamp(55px,7vw,95px)
+        /.9
+        'Cormorant Garamond',
+        serif;
+
+    letter-spacing: -2px;
+}
+
+.story-text {
+
+    margin-top: 28px;
+
+    font:
+        400
+        22px/1.35
+        'Cormorant Garamond',
+        serif;
+
+    color: #e9e3ed;
+}
+
+.story-subtext {
+
+    margin-top: 18px;
+
+    color: #8e8994;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    letter-spacing: .4px;
+}
+
+/* =========================================================
+   DIVISOR
+========================================================= */
+
+.story-divider {
+
+    height: 55%;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            transparent,
+            var(--gold),
+            transparent
+        );
+
+    opacity: .3;
+
+    transition: 1.6s;
+}
+
+.story-divider span {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 20px #b28cff;
+
+    transform:
+        translate(-50%,-50%);
+}
+
+/* =========================================================
+   STORY VISUAL
+========================================================= */
+
+.story-visual {
+
+    height: 100%;
+
+    min-height: 550px;
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    transition:
+        2s
+        cubic-bezier(.16,1,.3,1);
+
+    transform:
+        translate(
+            var(--mouse-x,0),
+            var(--mouse-y,0)
+        );
+}
+
+.visual-glow {
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: #6d45b9;
+
+    filter: blur(100px);
+
+    opacity: .2;
+
+    transition: 2s;
+}
+
+/* =========================================================
+   PLANETA
+========================================================= */
+
+.story-planet {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 190px;
+    height: 190px;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 32% 28%,
+            #cabfff 0,
+            #7662b8 17%,
+            #352a58 48%,
+            #0d0b14 78%
+        );
+
+    box-shadow:
+        inset -35px -30px 55px #000,
+        0 0 65px rgba(139,104,229,.28);
+
+    cursor: pointer;
+
+    z-index: 3;
+
+    transition: 2s;
+}
+
+.planet-shine {
+
+    position: absolute;
+
+    inset:
+        8%
+        55%
+        55%
+        8%;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.22);
+
+    filter: blur(8px);
+}
+
+.planet-ring {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 280px;
+    height: 70px;
+
+    border:
+        1px solid
+        rgba(202,180,255,.3);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(-17deg);
+}
+
+/* =========================================================
+   ÓRBITAS
+========================================================= */
+
+.story-orbit {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    border:
+        1px solid
+        rgba(200,181,255,.17);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    transition: 2s;
+}
+
+.story-orbit-1 {
+
+    width: 310px;
+    height: 105px;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(-20deg);
+}
+
+.story-orbit-2 {
+
+    width: 260px;
+    height: 390px;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(62deg);
+}
+
+.story-orbit-3 {
+
+    width: 410px;
+    height: 180px;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(12deg);
+}
+
+/* =========================================================
+   CAMINO DE LUZ
+========================================================= */
+
+.story-path {
+
+    position: absolute;
+
+    width: 330px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d5c4ff,
+            transparent
+        );
+
+    transform:
+        rotate(-18deg);
+
+    opacity: .35;
+
+    transition: 1.8s;
+}
+
+/* =========================================================
+   CONSTELACIÓN
+========================================================= */
+
+.constellation {
+
+    position: absolute;
+
+    width: 300px;
+    height: 200px;
+
+    opacity: .3;
+
+    transition: 2s;
+}
+
+.constellation i {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 10px #fff;
+}
+
+.constellation i:nth-child(1) {
+    left: 10%;
+    top: 50%;
+}
+
+.constellation i:nth-child(2) {
+    left: 30%;
+    top: 20%;
+}
+
+.constellation i:nth-child(3) {
+    left: 52%;
+    top: 42%;
+}
+
+.constellation i:nth-child(4) {
+    left: 72%;
+    top: 12%;
+}
+
+.constellation i:nth-child(5) {
+    left: 87%;
+    top: 55%;
+}
+
+.constellation i:nth-child(6) {
+    left: 48%;
+    top: 80%;
+}
+
+/* =========================================================
+   ESTRELLAS VISUALES
+========================================================= */
+
+.visual-star {
+
+    position: absolute;
+
+    color: #d9cbff;
+
+    opacity: .35;
+
+    transition: 1.5s;
+}
+
+.star-a {
+    left: 18%;
+    top: 24%;
+    font-size: 17px;
+}
+
+.star-b {
+    right: 17%;
+    top: 29%;
+    font-size: 11px;
+}
+
+.star-c {
+    left: 25%;
+    bottom: 24%;
+    font-size: 25px;
+}
+
+.star-d {
+    right: 25%;
+    bottom: 21%;
+    font-size: 15px;
+}
+
+.star-e {
+    right: 9%;
+    bottom: 40%;
+    font-size: 28px;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .2;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+}
+
+.visual-star {
+    animation:
+        twinkle
+        2s
+        infinite
+        alternate;
+}
+
+/* =========================================================
+   FRASE STORY
+========================================================= */
+
+.story-quote {
+
+    position: absolute;
+
+    left: 50%;
+    top: 76%;
+
+    transform:
+        translate(-50%,-50%);
+
+    text-align: center;
+
+    opacity: .55;
+
+    transition: 1.8s;
+
+    z-index: 5;
+}
+
+.story-quote span {
+
+    color: var(--gold);
+
+    font-size: 13px;
+}
+
+.story-quote p {
+
+    margin-top: 7px;
+
+    font:
+        300
+        18px/1.15
+        'Cormorant Garamond',
+        serif;
+
+    color: #bdb5c6;
+}
+
+/* =========================================================
+   NÚMERO / PROGRESO
+========================================================= */
+
+.story-number,
+.memory-number {
+
+    position: absolute;
+
+    left: 40px;
+    bottom: 35px;
+
+    color: #55505b;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    z-index: 10;
+}
+
+.progress-line {
+
+    position: absolute;
+
+    left: 40px;
+    bottom: 25px;
+
+    width: 40px;
+    height: 1px;
+
+    background: #29252e;
+
+    z-index: 10;
+}
+
+.progress-current {
+
+    display: block;
+
+    width: 35%;
+    height: 100%;
+
+    background: #9f8bb9;
+
+    transition: 1.4s;
+}
+
+/* =========================================================
+   TRANSICIONES STORY
+========================================================= */
+
+.story-scene.continuing
+.story-content {
+
+    transform:
+        translateX(-35px)
+        scale(.98);
+}
+
+.story-scene.continuing
+.story-light {
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.7);
+}
+
+.story-scene.split
+.story-layout {
+
+    grid-template-columns:
+        38%
+        1px
+        62%;
+}
+
+.story-scene.split
+.story-content {
+
+    transform:
+        translateX(-100px)
+        scale(.9);
+
+    opacity: .4;
+}
+
+.story-scene.split
+.story-divider {
+
+    height: 100%;
+
+    opacity: .18;
+}
+
+.story-scene.split
+.story-visual {
+
+    transform:
+        translate(30px,0)
+        scale(1.08);
+}
+
+.story-scene.split
+.visual-glow {
+
+    transform: scale(1.4);
+
+    opacity: .5;
+}
+
+.story-scene.split
+.story-planet {
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.12);
+
+    box-shadow:
+        inset -40px -35px 65px #000,
+        0 0 100px rgba(139,104,229,.45);
+}
+
+.story-scene.split
+.story-orbit-1 {
+
+    transform:
+        translate(-50%,-50%)
+        rotate(-25deg)
+        scale(1.18);
+}
+
+.story-scene.split
+.story-orbit-2 {
+
+    transform:
+        translate(-50%,-50%)
+        rotate(72deg)
+        scale(1.2);
+}
+
+.story-scene.split
+.story-orbit-3 {
+
+    transform:
+        translate(-50%,-50%)
+        rotate(18deg)
+        scale(1.22);
+}
+
+.story-scene.split
+.constellation {
+
+    opacity: 1;
+
+    transform: scale(1.1);
+}
+
+.story-scene.split
+.story-path {
+
+    opacity: 1;
+
+    filter:
+        drop-shadow(
+            0 0 10px #c9b4ff
+        );
+}
+
+.story-scene.split
+.story-quote {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.08);
+}
+
+.story-scene.universe-revealed
+.visual-star {
+
+    opacity: 1;
+
+    transform: scale(1.5);
+}
+
+.story-scene.planet-awake
+.story-planet {
+
+    animation:
+        planetAwake
+        1.6s
+        cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes planetAwake {
+
+    0% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(.8);
+
+        filter: brightness(.5);
+    }
+
+    55% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(1.18);
+
+        filter: brightness(1.3);
+    }
+
+    100% {
+
+        transform:
+            translate(
+                calc(-50% + var(--planet-x,0px)),
+                calc(-50% + var(--planet-y,0px))
+            )
+            scale(1.12);
+
+        filter: brightness(1);
+    }
+
+}
+
+.story-scene.planet-clicked
+.story-planet {
+
+    animation:
+        planetClick
+        1s
+        ease;
+}
+
+@keyframes planetClick {
+
+    50% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(1.2);
+
+        box-shadow:
+            inset -40px -35px 65px #000,
+            0 0 140px rgba(185,151,255,.8);
+    }
+
+}
+
+#storyButton.button-fading {
+
+    opacity: 0;
+
+    transform:
+        translateX(-60px)
+        scale(.8);
+
+    transition: .8s;
+}
+
+/* =========================================================
+   ESCENAS DE MEMORIA
+========================================================= */
+
+.memory-scene {
+
+    padding:
+        100px
+        30px;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(216,179,106,.04),
+            transparent 45%
+        ),
+        #030305;
+}
+
+.memory-content,
+.voice-content,
+.photo-content,
+.feelings-content,
+.letter-content {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: min(850px, 92%);
+
+    text-align: center;
+}
+
+/* =========================================================
+   TÍTULOS MEMORIA
+========================================================= */
+
+.memory-content h2,
+.voice-content h2,
+.photo-content h2,
+.feelings-content h2,
+.letter-content h2 {
+
+    font:
+        300
+        clamp(48px,6vw,75px)
+        /.95
+        'Cormorant Garamond',
+        serif;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 25px;
+}
+
+.memory-content h2 span,
+.voice-content h2 span,
+.photo-content h2 span,
+.feelings-content h2 span,
+.letter-content h2 span,
+.final-content h2 span {
+
+    color: var(--gold-soft);
+
+    font-style: italic;
+}
+
+/* =========================================================
+   TEXTOS
+========================================================= */
+
+.memory-text {
+
+    max-width: 650px;
+
+    margin:
+        18px
+        auto;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+.emphasis {
+
+    color: var(--gold-soft);
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 21px;
+}
+
+/* =========================================================
+   HIGHLIGHT
+========================================================= */
+
+.memory-highlight {
+
+    margin: 40px auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    font:
+        400
+        24px/1.3
+        'Cormorant Garamond',
+        serif;
+}
+
+.memory-highlight span {
+
+    color: var(--gold);
+
+    font-size: 20px;
+}
+
+/* =========================================================
+   ESCENA VOZ
+========================================================= */
+
+.voice-scene {
+
+    min-height: 100vh;
+
+    padding:
+        70px
+        25px;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(141,108,255,.08),
+            transparent 40%
+        ),
+        #030305;
+}
+
+.voice-content {
+
+    max-width: 850px;
+}
+
+/* IMPORTANTE:
+   Ajustado para que el botón no quede fuera */
+
+.voice-content h2 {
+
+    font-size:
+        clamp(
+            42px,
+            6vw,
+            72px
+        );
+
+    margin-bottom: 20px;
+}
+
+.voice-content .memory-text {
+
+    margin:
+        14px
+        auto;
+
+    line-height: 1.65;
+}
+
+.voice-quote {
+
+    max-width: 650px;
+
+    margin:
+        25px
+        auto;
+
+    font:
+        300
+        clamp(19px,2.2vw,26px)/1.3
+        'Cormorant Garamond',
+        serif;
+
+    font-style: italic;
+
+    color: #ddd;
+}
+
+.voice-quote span {
+
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 42px;
+
+    line-height: .5;
+}
+
+.voice-content .memory-button {
+
+    margin-top: 20px;
+
+    position: relative;
+
+    z-index: 20;
+}
+
+/* =========================================================
+   FOTO
+========================================================= */
+
+.photo-scene {
+
+    padding:
+        80px
+        20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(216,179,106,.08),
+            transparent 40%
+        ),
+        #030305;
+}
+
+.photo-frame {
+
+    position: relative;
+
+    width: min(280px,75vw);
+
+    height: 370px;
+
+    margin:
+        30px
+        auto;
+
+    padding: 8px;
+
+    border:
+        1px solid
+        rgba(216,179,106,.4);
+
+    box-shadow:
+        0 0 50px
+        rgba(216,179,106,.08);
+
+    transform: rotate(-2deg);
+
+    transition: .5s;
+
+    background: #050505;
+}
+
+.photo-frame:hover {
+
+    transform:
+        rotate(0deg)
+        scale(1.03);
+}
+
+.photo-frame img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.photo-glow {
+
+    position: absolute;
+
+    inset: -20px;
+
+    border:
+        1px solid
+        rgba(216,179,106,.1);
+
+    z-index: -1;
+
+    filter: blur(10px);
+}
+
+.photo-caption {
+
+    font:
+        400
+        22px/1.4
+        'Cormorant Garamond',
+        serif;
+
+    color: #ddd;
+
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   SENTIMIENTOS
+========================================================= */
+
+.feelings-scene {
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(217,143,168,.06),
+            transparent 45%
+        ),
+        #030305;
+}
+
+.feeling-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 15px;
+
+    max-width: 800px;
+
+    margin:
+        40px
+        auto;
+}
+
+.feeling-card {
+
+    padding: 25px 15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+
+    background:
+        rgba(255,255,255,.015);
+
+    transition: .4s;
+}
+
+.feeling-card:hover {
+
+    border-color:
+        rgba(216,179,106,.35);
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.2);
+}
+
+.feeling-card span {
+
+    font-size: 25px;
+
+    color: var(--gold);
+}
+
+.feeling-card p {
+
+    margin: 10px 0;
+
+    font:
+        400
+        23px
+        'Cormorant Garamond',
+        serif;
+}
+
+.feeling-card small {
+
+    color: #777;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CARTA
+========================================================= */
+
+.letter-scene {
+
+    padding:
+        100px
+        25px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(216,179,106,.06),
+            transparent 40%
+        ),
+        #030305;
+}
+
+.letter-content {
+
+    max-width: 850px;
+}
+
+.letter-text {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    text-align: left;
+}
+
+.letter-text p {
+
+    color: #bcb7b4;
+
+    font:
+        400
+        20px/1.7
+        'Cormorant Garamond',
+        serif;
+
+    margin-bottom: 22px;
+}
+
+.letter-text p:first-child {
+
+    color: #eee;
+}
+
+/* =========================================================
+   PREGUNTA FINAL
+========================================================= */
+
+.question-scene {
+
+    padding:
+        80px
+        20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(217,143,168,.12),
+            transparent 35%
+        ),
+        #030305;
+}
+
+.question-content {
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.question-symbol {
+
+    color: var(--gold);
+
+    font-size: 25px;
+
+    margin: 20px 0;
+
+    animation:
+        twinkle
+        1.5s
+        infinite
+        alternate;
+}
+
+.question-content h2 {
+
+    font:
+        400
+        clamp(45px,7vw,80px)/.9
+        'Cormorant Garamond',
+        serif;
+}
+
+.question-text {
+
+    margin: 30px 0;
+
+    color: #888;
+}
+
+.question-heart {
+
+    font-size: 55px;
+
+    margin: 25px;
+
+    animation:
+        heartbeat
+        1.5s
+        infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.2);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.15);
+    }
+
+}
+
+.question-content h3 {
+
+    font:
+        400
+        clamp(35px,5vw,65px)
+        'Cormorant Garamond',
+        serif;
+}
+
+.question-content h3 span {
+
+    color: var(--pink-soft);
+
+    font-style: italic;
+}
+
+.question-final {
+
+    color: #777;
+
+    margin:
+        20px
+        0
+        35px;
+
+    font-size: 12px;
+}
+
+.answer-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.answer-buttons button {
+
+    padding:
+        15px
+        30px;
+
+    border:
+        1px solid
+        rgba(216,179,106,.35);
+
+    background:
+        rgba(255,255,255,.02);
+
+    color: #eee;
+
+    cursor: pointer;
+
+    transition: .4s;
+}
+
+#yesButton {
+
+    border-color:
+        rgba(217,143,168,.6);
+}
+
+#yesButton:hover {
+
+    background:
+        rgba(217,143,168,.15);
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 30px
+        rgba(217,143,168,.2);
+}
+
+#thinkButton:hover {
+
+    background:
+        rgba(255,255,255,.06);
+}
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final-scene {
+
+    display: none;
+
+    padding:
+        80px
+        20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(217,143,168,.15),
+            transparent 35%
+        ),
+        #030305;
+}
+
+.final-scene.show {
+
+    display: flex;
+
+    animation:
+        finalAppear
+        2s
+        ease
+        forwards;
+}
+
+@keyframes finalAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+.final-content {
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.final-heart {
+
+    font-size: 80px;
+
+    animation:
+        heartbeat
+        1.3s
+        infinite;
+}
+
+.final-content h2 {
+
+    font:
+        400
+        clamp(60px,9vw,110px)/.8
+        'Cormorant Garamond',
+        serif;
+
+    margin:
+        30px
+        0;
+}
+
+.final-text {
+
+    max-width: 500px;
+
+    margin:
+        15px
+        auto;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+.final-signature {
+
+    margin-top: 50px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+}
+
+.final-signature span {
+
+    color: #777;
+}
+
+.final-signature strong {
+
+    color: var(--gold-soft);
+
+    font-size: 25px;
+
+    font-weight: 400;
+}
+
+/* =========================================================
+   CORAZONES
+========================================================= */
+
+.floating-heart {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    font-size: 20px;
+
+    animation:
+        floatHeart
+        4s
+        ease-out
+        forwards;
+}
+
+@keyframes floatHeart {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(.5)
+            rotate(0deg);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-100vh)
+            scale(1.5)
+            rotate(25deg);
+    }
+
+}
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .intro {
+
+        width: 85%;
+
+        margin:
+            0
+            auto;
+
+        text-align: center;
+    }
+
+    .eyebrow {
+
+        justify-content: center;
+    }
+
+    .galaxy {
+
+        right: -10%;
+
+        opacity: .35;
+
+        transform:
+            translateY(-50%)
+            scale(.8);
+    }
+
+    .story-layout {
+
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        text-align: center;
+    }
+
+    .story-divider {
+
+        display: none;
+    }
+
+    .story-content {
+
+        padding: 0;
+
+        margin: auto;
+    }
+
+    .story-visual {
+
+        min-height: 400px;
+
+        position: absolute;
+
+        inset: 0;
+
+        opacity: .35;
+
+        pointer-events: none;
+    }
+
+    .story-quote {
+
+        top: 78%;
+    }
+
+    .feeling-cards {
+
+        grid-template-columns: 1fr;
+
+        max-width: 400px;
+    }
+
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .intro {
+
+        width: 90%;
+    }
+
+    .intro h1 {
+
+        font-size: 48px;
+
+        letter-spacing: -1px;
+    }
+
+    .description {
+
+        font-size: 12px;
+    }
+
+    .voice-scene {
+
+        padding:
+            80px
+            20px;
+    }
+
+    .voice-content {
+
+        width: 100%;
+    }
+
+    .voice-content h2 {
+
+        font-size: 45px;
+    }
+
+    .voice-content .memory-text {
+
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+
+    .voice-quote {
+
+        margin:
+            20px
+            auto;
+
+        font-size: 19px;
+    }
+
+    .letter-text p {
+
+        font-size: 18px;
+    }
+
+    .memory-highlight {
+
+        font-size: 20px;
+
+        gap: 15px;
+    }
+
+    .memory-number {
+
+        right: 20px;
+
+        left: auto;
+
+        bottom: 20px;
+    }
+
+}
+
+/* =========================================================
+   MÓVIL
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .eyebrow {
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+    }
+
+    .line {
+
+        width: 25px;
+    }
+
+    .intro h1 {
+
+        font-size: 45px;
+    }
+
+    .small-text {
+
+        font-size: 11px;
+    }
+
+    .name {
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+    #enterButton,
+    #storyButton,
+    .memory-button {
+
+        min-width: 170px;
+
+        padding:
+            13px
+            18px;
+    }
+
+    .memory-content h2,
+    .voice-content h2,
+    .photo-content h2,
+    .feelings-content h2,
+    .letter-content h2 {
+
+        font-size: 46px;
+    }
+
+    .question-content h2 {
+
+        font-size: 45px;
+    }
+
+    .question-content h3 {
+
+        font-size: 42px;
+    }
+
+    .question-heart {
+
+        font-size: 45px;
+
+        margin: 20px;
+    }
+
+    .answer-buttons {
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .answer-buttons button {
+
+        width: 220px;
+    }
+
+    .photo-frame {
+
+        width: 240px;
+
+        height: 320px;
+    }
+
+    .story-planet {
+
+        width: 140px;
+        height: 140px;
+    }
+
+    .story-orbit-1 {
+
+        width: 240px;
+    }
+
+    .story-orbit-2 {
+
+        width: 220px;
+        height: 300px;
+    }
+
+    .story-orbit-3 {
+
+        width: 300px;
+    }
+
+}
+
+/* =========================================================
+   REDUCIR ANIMACIONES
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
